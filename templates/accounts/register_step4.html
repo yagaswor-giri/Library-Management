@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giri Library Registration | Step 4</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3ecd6;
+            --panel: rgba(255, 255, 255, 0.92);
+            --panel-border: rgba(209, 184, 138, 0.28);
+            --text: #2f3d2e;
+            --muted: #8b7f6b;
+            --accent: #173823;
+            --primary-soft: #f5efe0;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.92), transparent 26%),
+                        radial-gradient(circle at bottom right, rgba(209, 184, 138, 0.12), transparent 18%),
+                        var(--bg);
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: linear-gradient(90deg, #173823 0%, #274b36 100%);
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .site-nav .brand {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .site-nav .nav-links {
+            display: flex;
+            gap: 26px;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .site-nav .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .site-nav .nav-links a:hover {
+            color: white;
+        }
+
+        .page-shell {
+            display: flex;
+            justify-content: center;
+            padding: 32px 20px 60px;
+        }
+
+        .card-panel {
+            width: min(560px, 100%);
+            padding: 38px 34px;
+            border-radius: 24px;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 28px 80px rgba(35, 44, 34, 0.12);
+        }
+
+        .card-panel h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .card-panel p.subtitle {
+            margin: 10px 0 28px;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        .step-card {
+            padding: 16px;
+            border-radius: 16px;
+            background: #fffaf0;
+            border: 1px solid rgba(64, 88, 62, 0.12);
+            text-align: center;
+        }
+
+        .step-card.active {
+            background: linear-gradient(135deg, rgba(33, 71, 48, 0.12), rgba(33, 71, 48, 0.05));
+            border-color: rgba(33, 71, 48, 0.24);
+        }
+
+        .step-card.completed {
+            background: #e9f7eb;
+            border-color: #b7e0c2;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #4b503d;
+            background: #f1e6d5;
+        }
+
+        .step-card.active .step-number {
+            background: #214730;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.78rem;
+            color: #6e6a56;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        label {
+            font-weight: 700;
+            color: #384136;
+        }
+
+        .form-control {
+            border-radius: 16px;
+            border: 1px solid rgba(77, 90, 77, 0.18);
+            background: var(--primary-soft);
+            padding: 16px 18px;
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 18px;
+        }
+
+        .form-control:focus {
+            border-color: rgba(81, 111, 82, 0.9);
+            box-shadow: 0 0 0 0.2rem rgba(81, 111, 82, 0.12);
+        }
+
+        .btn-continue,
+        .btn-submit {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, #214730 0%, #1b392c 100%);
+            color: #f7f2e8;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.25s ease;
+        }
+
+        .btn-continue:hover,
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #2f6142 0%, #224734 100%);
+        }
+
+        .btn-back {
+            background: #f5efe0;
+            border: 1px solid rgba(143, 118, 74, 0.2);
+            color: var(--accent);
+            padding: 16px 18px;
+            border-radius: 16px;
+            text-transform: none;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .alert {
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            font-size: 0.9rem;
+            color: #b60f0f;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .site-nav {
+                flex-direction: column;
+                gap: 14px;
+                padding: 18px 20px;
+            }
+            .site-nav .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .page-shell {
+                padding: 24px 16px 40px;
+            }
+            .card-panel {
+                padding: 28px 22px;
+            }
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-nav">
+        <div class="brand">Giri Library</div>
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Catalogue</a>
+            <a href="#">My Borrows</a>
+            <a href="#">My Card</a>
+            <a href="#">Librarian</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="card-panel">
+            <div class="login-header">
+                <h1>Student Registration</h1>
+                <p class="subtitle">Finish account setup</p>
+            </div>
+
+            <div class="steps">
+                <div class="step-card completed">
+                    <div class="step-number">✓</div>
+                    <div class="step-label">Personal</div>
+                </div>
+                <div class="step-card completed">
+                    <div class="step-number">✓</div>
+                    <div class="step-label">Contact</div>
+                </div>
+                <div class="step-card completed">
+                    <div class="step-number">✓</div>
+                    <div class="step-label">Documents</div>
+                </div>
+                <div class="step-card active">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Password</div>
+                </div>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="mb-3">
+                    <label for="id_password" class="form-label">Password</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                        <div class="error-message">{{ form.password.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_confirm_password" class="form-label">Confirm Password</label>
+                    {{ form.confirm_password }}
+                    {% if form.confirm_password.errors %}
+                        <div class="error-message">{{ form.confirm_password.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="button-group">
+                    <a href="{% url 'register_step3' %}" class="btn-back">← Back</a>
+                    <button type="submit" class="btn-submit">Complete Registration</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+Register
+</title>
+
+<style>
+
+body{
+    font-family: Arial;
+}
+
+.container{
+    width:400px;
+    margin:50px auto;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:black;
+    color:white;
+}
+
+.error{
+    color:red;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>
+Student Registration
+</h2>
+
+
+<form method="POST"
+      enctype="multipart/form-data">
+
+
+{% csrf_token %}
+
+
+{% for field in form %}
+
+<label>
+{{ field.label }}
+</label>
+
+
+{{ field }}
+
+
+{% if field.errors %}
+
+<div class="error">
+
+{{ field.errors }}
+
+</div>
+
+{% endif %}
+
+
+{% endfor %}
+
+
+<button type="submit">
+
+Register
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+</body>
+
+</html>
