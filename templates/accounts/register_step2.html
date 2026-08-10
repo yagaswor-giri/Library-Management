@@ -7,306 +7,178 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         :root {
-            --bg: #f3ecd6;
-            --panel: rgba(255, 255, 255, 0.92);
-            --panel-border: rgba(209, 184, 138, 0.28);
-            --text: #2f3d2e;
-            --muted: #8b7f6b;
-            --accent: #173823;
-            --primary-soft: #f5efe0;
+            --bg-deep: #050b0f;
+            --bg-mid: #0d1d22;
+            --bg-soft: #102a2f;
+            --panel-strong: rgba(10, 22, 25, 0.78);
+            --panel-soft: rgba(18, 36, 39, 0.65);
+            --edge: rgba(146, 244, 214, 0.25);
+            --edge-alt: rgba(136, 201, 255, 0.25);
+            --text: #edfdf8;
+            --muted: #9db9b1;
+            --primary: #7df9d1;
+            --primary-2: #8ecbff;
+            --gold: #f6d38b;
+            --rose: #ff8a9b;
+            --shadow: rgba(0, 0, 0, 0.42);
         }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0; min-height: 100%; font-family: "Segoe UI", Inter, sans-serif;
+            background: radial-gradient(circle at 10% 10%, rgba(125, 249, 209, 0.18), transparent 20%), radial-gradient(circle at 80% 20%, rgba(142, 203, 255, 0.18), transparent 22%), radial-gradient(circle at 50% 90%, rgba(246, 211, 139, 0.12), transparent 25%), linear-gradient(120deg, #04090d 0%, #0a171e 35%, #0d1e23 100%);
             color: var(--text);
-            background: radial-gradient(circle at top left, rgba(255,255,255,0.92), transparent 26%),
-                        radial-gradient(circle at bottom right, rgba(209, 184, 138, 0.12), transparent 18%),
-                        var(--bg);
+        }
+
+        body { position: relative; overflow-x: hidden; }
+
+        body::before, body::after {
+            content: ""; position: fixed; width: 34rem; height: 34rem; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; opacity: 0.6;
+        }
+        body::before { top: -12rem; left: -8rem; background: rgba(125, 249, 209, 0.2); }
+        body::after { right: -8rem; bottom: -10rem; background: rgba(142, 203, 255, 0.16); }
+
+        .bg-grid {
+            position: fixed; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at center, black 38%, transparent 100%); z-index: 0; pointer-events: none;
         }
 
         .site-nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 20px 40px;
-            background: linear-gradient(90deg, #173823 0%, #274b36 100%);
-            color: white;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; width: min(1220px, calc(100% - 30px));
+            margin: 22px auto 0; padding: 18px 28px; border-radius: 24px; background: rgba(11, 19, 22, 0.52); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.18);
         }
 
-        .site-nav .brand {
-            font-size: 1.05rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-        }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.86rem; color: var(--text); }
+        .brand-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 900; background: linear-gradient(135deg, rgba(125, 249, 209, 0.22), rgba(142, 203, 255, 0.18)); border: 1px solid rgba(125, 249, 209, 0.32); box-shadow: inset 0 0 40px rgba(125, 249, 209, 0.12); color: var(--primary); }
+        .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .nav-links a { position: relative; padding: 10px 14px; border-radius: 999px; text-decoration: none; color: rgba(237,253,248,0.72); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68rem; transition: 0.25s ease; border: 1px solid transparent; }
+        .nav-links a:hover { color: var(--text); border-color: rgba(125,249,209,0.3); background: rgba(255,255,255,0.03); }
 
-        .site-nav .nav-links {
-            display: flex;
-            gap: 26px;
-            font-size: 0.92rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
+        .page-shell { position: relative; z-index: 1; width: min(1230px, calc(100% - 30px)); margin: 42px auto 82px; }
+        .registration-scene { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 30px; align-items: stretch; }
+        .info-panel, .card-panel { position: relative; border-radius: 34px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: linear-gradient(180deg, rgba(8,17,21,0.8), rgba(14,27,31,0.76)); box-shadow: 0 28px 80px rgba(0,0,0,0.28); }
+        .info-panel { min-height: 700px; padding: 42px 36px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, rgba(125,249,209,0.08), rgba(142,203,255,0.04)), rgba(8,17,21,0.8); }
+        .info-panel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, rgba(255,255,255,0.04), transparent 40%), radial-gradient(circle at 85% 22%, rgba(125,249,209,0.2), transparent 18%), radial-gradient(circle at 20% 80%, rgba(246,211,139,0.12), transparent 25%); pointer-events: none; }
+        .info-panel > * { position: relative; z-index: 1; }
+        .eyebrow { width: fit-content; padding: 9px 16px; border-radius: 999px; background: rgba(125,249,209,0.06); border: 1px solid rgba(125,249,209,0.28); color: var(--primary); letter-spacing: 0.14em; font-size: 0.7rem; text-transform: uppercase; }
+        .info-panel h1 { margin: 24px 0 18px; font-size: clamp(2.8rem, 5vw, 5rem); line-height: 0.92; letter-spacing: -0.06em; font-weight: 900; }
+        .gradient-text { background: linear-gradient(90deg, var(--primary), var(--primary-2), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .subtitle { max-width: 34rem; font-size: 1.04rem; line-height: 1.75; color: var(--muted); margin-bottom: 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+        .stat-box { padding: 18px 16px 16px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); }
+        .stat-box strong { display: block; font-size: clamp(1.5rem, 2vw, 2rem); font-weight: 800; letter-spacing: -0.05em; margin-bottom: 6px; }
+        .stat-box span { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
 
-        .site-nav .nav-links a {
-            color: rgba(255,255,255,0.8);
-            text-decoration: none;
-        }
+        .card-panel { padding: 28px 24px 24px; min-height: 700px; background: linear-gradient(180deg, rgba(12,24,27,0.82), rgba(8,18,21,0.9)), rgba(11,19,22,0.78); }
+        .panel-header h2 { margin: 0; font-size: clamp(2rem, 3vw, 2.8rem); letter-spacing: -0.05em; line-height: 1.1; font-weight: 800; }
+        .panel-header p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+        .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 26px 0 28px; }
+        .step-card { padding: 14px 10px 12px; border-radius: 18px; text-align: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); transition: 0.25s ease; }
+        .step-card.active { background: linear-gradient(135deg, rgba(125,249,209,0.08), rgba(142,203,255,0.06)); border-color: rgba(125,249,209,0.3); }
+        .step-card.completed { background: rgba(125,249,209,0.06); border-color: rgba(125,249,209,0.18); }
+        .step-number { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 10px; font-weight: 800; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: var(--text); }
+        .step-card.active .step-number, .step-card.completed .step-number { color: #081d1c; background: linear-gradient(135deg, var(--primary), var(--primary-2)); border-color: transparent; box-shadow: 0 10px 20px rgba(125,249,209,0.18); }
+        .step-label { color: var(--muted); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
 
-        .site-nav .nav-links a:hover {
-            color: white;
-        }
+        .alert { border-radius: 18px; padding: 12px 14px; border: 1px solid rgba(255,138,155,0.32); background: rgba(255,138,155,0.08); color: #ffd9df; margin-bottom: 16px; }
+        form { display: grid; gap: 18px; }
+        .field-wrap { display: grid; gap: 10px; }
+        label { font-weight: 700; color: var(--text); }
+        .form-control { width: 100%; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); background: #f7f7f5; color: #0f1720; padding: 16px 18px; font-size: 0.98rem; transition: 0.25s ease; box-shadow: inset 0 1px 2px rgba(15, 23, 32, 0.05); }
+        .form-control::placeholder { color: #64748b; }
+        .form-control:focus { border-color: rgba(125,249,209,0.48); box-shadow: 0 0 0 0.2rem rgba(125,249,209,0.10); background: #ffffff; color: #0f1720; }
 
-        .page-shell {
-            display: flex;
-            justify-content: center;
-            padding: 32px 20px 60px;
-        }
+        .password-field { position: relative; display: flex; align-items: center; }
+        .password-field input { padding-right: 52px !important; }
+        .password-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: #0f1720; font-size: 1.1rem; cursor: pointer; padding: 4px; border-radius: 8px; transition: 0.2s ease; }
+        .password-toggle:hover { color: #0f1720; background: rgba(15, 23, 32, 0.05); }
+        .error-message { color: #ffbcc6; font-size: 0.8rem; }
 
-        .card-panel {
-            width: min(560px, 100%);
-            padding: 38px 34px;
-            border-radius: 24px;
-            background: var(--panel);
-            border: 1px solid var(--panel-border);
-            box-shadow: 0 28px 80px rgba(35, 44, 34, 0.12);
-        }
+        .button-group { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 14px; margin-top: 8px; }
+        .btn { appearance: none; border: none; border-radius: 18px; padding: 16px 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease; }
+        .btn-back { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: var(--text); }
+        .btn-back:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.14); }
+        .btn-continue { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #062b24; box-shadow: 0 18px 32px rgba(125,249,209,0.2); }
+        .btn-continue:hover { transform: translateY(-2px); box-shadow: 0 24px 42px rgba(125,249,209,0.24); }
 
-        .card-panel h1 {
-            margin: 0;
-            font-size: 2rem;
-            color: var(--accent);
-        }
-
-        .card-panel p.subtitle {
-            margin: 10px 0 28px;
-            color: var(--muted);
-            font-size: 0.96rem;
-        }
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin-bottom: 34px;
-        }
-
-        .step-card {
-            padding: 16px;
-            border-radius: 16px;
-            background: #fffaf0;
-            border: 1px solid rgba(64, 88, 62, 0.12);
-            text-align: center;
-        }
-
-        .step-card.active {
-            background: linear-gradient(135deg, rgba(33, 71, 48, 0.12), rgba(33, 71, 48, 0.05));
-            border-color: rgba(33, 71, 48, 0.24);
-        }
-
-        .step-card.completed {
-            background: #e9f7eb;
-            border-color: #b7e0c2;
-        }
-
-        .step-number {
-            width: 34px;
-            height: 34px;
-            margin: 0 auto 10px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            font-weight: 700;
-            color: #4b503d;
-            background: #f1e6d5;
-        }
-
-        .step-card.active .step-number {
-            background: #214730;
-            color: white;
-        }
-
-        .step-label {
-            font-size: 0.78rem;
-            color: #6e6a56;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        label {
-            font-weight: 700;
-            color: #384136;
-        }
-
-        .form-control {
-            border-radius: 16px;
-            border: 1px solid rgba(77, 90, 77, 0.18);
-            background: var(--primary-soft);
-            padding: 16px 18px;
-            font-size: 1rem;
-            color: var(--accent);
-            margin-bottom: 18px;
-        }
-
-        .form-control:focus {
-            border-color: rgba(81, 111, 82, 0.9);
-            box-shadow: 0 0 0 0.2rem rgba(81, 111, 82, 0.12);
-        }
-
-        .btn-continue,
-        .btn-submit {
-            width: 100%;
-            padding: 16px 18px;
-            border-radius: 16px;
-            border: none;
-            background: linear-gradient(135deg, #214730 0%, #1b392c 100%);
-            color: #f7f2e8;
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.25s ease;
-        }
-
-        .btn-continue:hover,
-        .btn-submit:hover {
-            transform: translateY(-1px);
-            background: linear-gradient(135deg, #2f6142 0%, #224734 100%);
-        }
-
-        .btn-back {
-            background: #f5efe0;
-            border: 1px solid rgba(143, 118, 74, 0.2);
-            color: var(--accent);
-            padding: 16px 18px;
-            border-radius: 16px;
-            text-transform: none;
-        }
-
-        .button-group {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 16px;
-            margin-top: 28px;
-        }
-
-        .alert {
-            border-radius: 16px;
-            margin-bottom: 20px;
-        }
-
-        .error-message {
-            font-size: 0.9rem;
-            color: #b60f0f;
-            margin-top: 6px;
-        }
-
-        @media (max-width: 700px) {
-            .site-nav {
-                flex-direction: column;
-                gap: 14px;
-                padding: 18px 20px;
-            }
-            .site-nav .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .page-shell {
-                padding: 24px 16px 40px;
-            }
-            .card-panel {
-                padding: 28px 22px;
-            }
-            .steps {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .button-group {
-                grid-template-columns: 1fr;
-            }
-        }
+        @media (max-width: 920px) { .registration-scene { grid-template-columns: 1fr; } .info-panel, .card-panel { min-height: auto; } }
+        @media (max-width: 700px) { .site-nav { flex-direction: column; gap: 12px; padding: 18px 16px; } .nav-links { justify-content: center; } .steps { grid-template-columns: repeat(2, minmax(0,1fr)); } .button-group { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
+    <div class="bg-grid"></div>
     <header class="site-nav">
-        <div class="brand">Giri Library</div>
+        <div class="brand"><div class="brand-mark">L</div> Giri Library</div>
         <nav class="nav-links">
             <a href="#">Home</a>
             <a href="#">Catalogue</a>
             <a href="#">My Borrows</a>
             <a href="#">My Card</a>
-            <a href="#">Librarian</a>
         </nav>
     </header>
 
     <main class="page-shell">
-        <section class="card-panel">
-            <div class="login-header">
-                <h1>Student Registration</h1>
-                <p class="subtitle">Continue your registration</p>
-            </div>
+        <section class="registration-scene">
+            <aside class="info-panel">
+                <div class="eyebrow">Membership access</div>
+                <h1>Join the <span class="gradient-text">future of reading</span></h1>
+                <p class="subtitle">Continue your profile setup and connect your contact details to unlock your complete library experience.</p>
 
-            <div class="steps">
-                <div class="step-card completed">
-                    <div class="step-number">✓</div>
-                    <div class="step-label">Personal</div>
+                <div class="stats-grid">
+                    <div class="stat-box"><strong>30k+</strong><span>Books</span></div>
+                    <div class="stat-box"><strong>12</strong><span>Labs</span></div>
+                    <div class="stat-box"><strong>24/7</strong><span>Access</span></div>
                 </div>
-                <div class="step-card active">
-                    <div class="step-number">2</div>
-                    <div class="step-label">Contact</div>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">3</div>
-                    <div class="step-label">Documents</div>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">4</div>
-                    <div class="step-label">Password</div>
-                </div>
-            </div>
+            </aside>
 
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
+            <section class="card-panel">
+                <div class="panel-header">
+                    <h2>Student Registration</h2>
+                    <p>Continue your registration</p>
+                </div>
 
-            <form method="post">
-                {% csrf_token %}
+                <div class="steps">
+                    <div class="step-card completed"><div class="step-number">✓</div><div class="step-label">Personal</div></div>
+                    <div class="step-card active"><div class="step-number">2</div><div class="step-label">Contact</div></div>
+                    <div class="step-card"><div class="step-number">3</div><div class="step-label">Documents</div></div>
+                    <div class="step-card"><div class="step-number">4</div><div class="step-label">Password</div></div>
+                </div>
 
-                {% if form.non_field_errors %}
-                    <div class="alert alert-danger">
-                        {% for error in form.non_field_errors %}
-                            <p>{{ error }}</p>
-                        {% endfor %}
-                    </div>
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert" role="alert">{{ message }}</div>
+                    {% endfor %}
                 {% endif %}
 
-                <div class="mb-3">
-                    <label for="id_email" class="form-label">Email address</label>
-                    {{ form.email }}
-                    {% if form.email.errors %}
-                        <div class="error-message">{{ form.email.errors.0 }}</div>
-                    {% endif %}
-                </div>
+                <form method="post">
+                    {% csrf_token %}
 
-                <div class="mb-3">
-                    <label for="id_phone_number" class="form-label">Phone number</label>
-                    {{ form.phone_number }}
-                    {% if form.phone_number.errors %}
-                        <div class="error-message">{{ form.phone_number.errors.0 }}</div>
+                    {% if form.non_field_errors %}
+                        <div class="alert">
+                            {% for error in form.non_field_errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
                     {% endif %}
-                </div>
 
-                <div class="button-group">
-                    <a href="{% url 'register_step1' %}" class="btn-back">← Back</a>
-                    <button type="submit" class="btn-continue">Continue →</button>
-                </div>
-            </form>
+                    <div class="field-wrap">
+                        <label for="id_email">Email address</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<div class="error-message">{{ form.email.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="field-wrap">
+                        <label for="id_phone_number">Phone number</label>
+                        {{ form.phone_number }}
+                        {% if form.phone_number.errors %}<div class="error-message">{{ form.phone_number.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="button-group">
+                        <a href="{% url 'register_step1' %}" class="btn btn-back">Back</a>
+                        <button type="submit" class="btn btn-continue">Next</button>
+                    </div>
+                </form>
+            </section>
         </section>
     </main>
 

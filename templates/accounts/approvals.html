@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page_title }} · Giri Library</title>
+  <style>
+    :root{--green:#164b31;--pale:#edf7ef;--ink:#17221c;--muted:#65726a;--line:#e4e9e5;--red:#bd3026}*{box-sizing:border-box}body{margin:0;background:#fafbf9;color:var(--ink);font:14px Inter,system-ui,sans-serif}.shell{max-width:1180px;margin:auto;padding:36px 22px}.top{display:flex;justify-content:space-between;gap:20px;align-items:start;margin-bottom:26px}.back{color:var(--green);font-weight:700;text-decoration:none}.top h1{margin:12px 0 7px;font-size:29px}.top p{margin:0;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:end}.actions form,.row-actions form{margin:0}.button{border:0;border-radius:6px;padding:10px 14px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}.button.reject{background:#fff;color:var(--red);border:1px solid #edc9c5}.alert{margin:0 0 16px;padding:12px 14px;background:var(--pale);border-radius:7px;color:#1d6638}.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;box-shadow:0 3px 10px #1f37230a}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:#526058;background:#fcfdfc}tr:last-child td{border:0}.person{font-weight:650}.sub{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}.badge{padding:5px 8px;border-radius:99px;font-size:12px}.pending{color:#95610a;background:#fff1d6}.active,.approved{color:#176334;background:#e4f5e8}.rejected{color:#a82b22;background:#fce6e3}.row-actions{display:flex;gap:7px}.row-actions .button{padding:7px 10px;font-size:12px}@media(max-width:650px){.top{display:block}.actions{justify-content:start;margin-top:20px}.shell{padding:25px 14px}}
+  </style>
+</head>
+<body><main class="shell">
+  <a class="back" href="{% url 'dashboard' %}">← Back to dashboard</a>
+  <div class="top"><div><h1>{{ page_title }}</h1><p>{{ description }}</p></div><div class="actions">
+    {% if kind == 'student' %}
+      <form method="post" action="{% url 'update_student_approval' 0 %}">{% csrf_token %}<button class="button" name="action" value="approve_all">Approve all pending</button></form>
+      <form method="post" action="{% url 'update_student_approval' 0 %}">{% csrf_token %}<button class="button reject" name="action" value="reject_all">Reject all pending</button></form>
+    {% else %}
+      <form method="post" action="{% url 'update_membership_approval' 0 %}">{% csrf_token %}<button class="button" name="action" value="approve_all">Approve all pending</button></form>
+      <form method="post" action="{% url 'update_membership_approval' 0 %}">{% csrf_token %}<button class="button reject" name="action" value="reject_all">Reject all pending</button></form>
+    {% endif %}
+  </div></div>
+  {% for message in messages %}<div class="alert">{{ message }}</div>{% endfor %}
+  <section class="card"><table><thead><tr>
+    {% if kind == 'student' %}<th>Student</th><th>Student ID</th><th>Faculty</th><th>Registered</th><th>Status</th><th>Action</th>
+    {% else %}<th>Student</th><th>Amount</th><th>Transaction ID</th><th>Applied</th><th>Status</th><th>Action</th>{% endif %}
+  </tr></thead><tbody>{% for item in items %}<tr>
+    {% if kind == 'student' %}
+      <td class="person"><a href="{% url 'student_detail' item.pk %}">{{ item.full_name }}</a><span class="sub">{{ item.email }}</span></td><td>{{ item.student_id }}</td><td>{{ item.faculty }}</td><td>{{ item.date_joined|date:"M d, Y" }}</td><td><span class="badge {% if item.is_approved %}approved{% else %}pending{% endif %}">{% if item.is_approved %}Approved{% else %}Pending{% endif %}</span></td><td><div class="row-actions"><a class="button" href="{% url 'student_detail' item.pk %}">View</a>{% if not item.is_approved %}<form method="post" action="{% url 'update_student_approval' item.pk %}">{% csrf_token %}<button class="button" name="action" value="approve">Approve</button></form><form method="post" action="{% url 'update_student_approval' item.pk %}">{% csrf_token %}<button class="button reject" name="action" value="reject">Reject</button></form>{% endif %}</div></td>
+    {% else %}
+      <td class="person"><a href="{% url 'membership_detail' item.pk %}">{{ item.user.full_name }}</a><span class="sub">{{ item.user.email }}</span></td><td>Rs. {{ item.amount }}</td><td>{{ item.transaction_id|default:"—" }}</td><td>{{ item.created_at|date:"M d, Y" }}</td><td><span class="badge {{ item.status }}">{{ item.get_status_display }}</span></td><td><div class="row-actions"><a class="button" href="{% url 'membership_detail' item.pk %}">View</a>{% if item.status == 'pending' %}<form method="post" action="{% url 'update_membership_approval' item.pk %}">{% csrf_token %}<button class="button" name="action" value="approve">Approve</button></form><form method="post" action="{% url 'update_membership_approval' item.pk %}">{% csrf_token %}<button class="button reject" name="action" value="reject">Reject</button></form>{% endif %}</div></td>
+    {% endif %}
+  </tr>{% empty %}<tr><td colspan="6">No records found.</td></tr>{% endfor %}</tbody></table></section>
+</main></body></html>

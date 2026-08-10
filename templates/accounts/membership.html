@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Application · Giri Library</title>
+    <style>
+        /* ========================================
+           Design Tokens & Variables
+           ======================================== */
+        :root {
+            --green:       #174a31;
+            --green-light: #e5f0e5;
+            --ink:         #272318;
+            --muted:       #736c59;
+            --cream:       #f8f2e6;
+            --card:        #fffdf8;
+            --line:        #e7ddc9;
+            --red:         #b72e25;
+        }
+
+        /* ========================================
+           Global Reset & Base Styles
+           ======================================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top right, #fffdf8, transparent 33%),
+                var(--cream);
+            color: var(--ink);
+            font: 15px Inter, system-ui, sans-serif;
+        }
+
+        /* ========================================
+           Navigation Bar
+           ======================================== */
+        .nav {
+            height: 72px;
+            background: #fffdf8;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 max(22px, calc((100% - 900px) / 2));
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .nav a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* ========================================
+           Page Shell & Back Link
+           ======================================== */
+        .shell {
+            max-width: 640px;
+            margin: auto;
+            padding: 48px 22px;
+        }
+
+        .back {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* ========================================
+           Card Component
+           ======================================== */
+        .card {
+            margin-top: 18px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(91, 72, 34, 0.055);
+        }
+
+        .icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 25px;
+        }
+
+        .card h1 {
+            font-size: 27px;
+            margin: 18px 0 8px;
+        }
+
+        .subtitle {
+            margin: 0 0 26px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        /* ========================================
+           Notice Banner
+           ======================================== */
+        .notice {
+            padding: 13px 14px;
+            border-radius: 8px;
+            background: #f4f7ed;
+            border: 1px solid #dce8d8;
+            color: #375440;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        /* ========================================
+           Form Fields
+           ======================================== */
+        .field {
+            margin-top: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field input[type="file"] {
+            width: 100%;
+            border: 1px solid #d8cfbd;
+            border-radius: 7px;
+            background: #fffefa;
+            padding: 12px 13px;
+            color: var(--ink);
+            font: inherit;
+        }
+
+        .field input:focus {
+            outline: 2px solid #b8d4ba;
+            border-color: var(--green);
+        }
+
+        .help {
+            display: block;
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .error {
+            margin-top: 7px;
+            color: var(--red);
+            font-size: 13px;
+        }
+
+        /* ========================================
+           Submit Button
+           ======================================== */
+        .submit {
+            width: 100%;
+            margin-top: 27px;
+            border: 0;
+            border-radius: 7px;
+            padding: 13px 16px;
+            background: var(--green);
+            color: #fff;
+            font: inherit;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .submit:hover {
+            background: #0e3d27;
+        }
+
+        /* ========================================
+           Responsive — Mobile
+           ======================================== */
+        @media (max-width: 600px) {
+            .nav {
+                padding: 0 16px;
+            }
+
+            .shell {
+                padding: 27px 16px;
+            }
+
+            .card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         Navigation
+         ============================================ -->
+    <nav class="nav">
+        <div class="brand">▰ Giri Library</div>
+        <a href="{% url 'student_home' %}">Back to home</a>
+    </nav>
+
+    <!-- ============================================
+         Main Content
+         ============================================ -->
+    <main class="shell">
+
+        <!-- Back link -->
+        <a class="back" href="{% url 'student_home' %}">← Home</a>
+
+        <!-- Membership card -->
+        <section class="card">
+
+            <div class="icon">▣</div>
+
+            <h1>Apply for membership</h1>
+
+            <p class="subtitle">
+                Submit your payment details to activate your library membership.
+            </p>
+
+            <!-- Notice -->
+            <div class="notice">
+                Your membership request will be reviewed within 24 hours.
+                You can track its status from your home page.
+            </div>
+
+            <!-- Membership form -->
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <!-- Transaction ID -->
+                <div class="field">
+                    <label for="{{ form.transaction_id.id_for_label }}">
+                        Transaction ID
+                        <span class="help">Optional</span>
+                    </label>
+                    {{ form.transaction_id }}
+                    {% for error in form.transaction_id.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <!-- Payment Screenshot -->
+                <div class="field">
+                    <label for="{{ form.payment_screenshot.id_for_label }}">
+                        Payment screenshot
+                    </label>
+                    {{ form.payment_screenshot }}
+                    <span class="help">Upload a clear payment receipt image.</span>
+                    {% for error in form.payment_screenshot.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <!-- Submit -->
+                <button class="submit" type="submit">
+                    Submit membership request
+                </button>
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

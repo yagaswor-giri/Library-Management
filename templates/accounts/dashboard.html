@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Giri Library</title>
+  <style>
+    :root {
+      --bg-1: #04090d;
+      --bg-2: #0b171d;
+      --bg-3: #10242a;
+      --panel: rgba(10, 20, 22, 0.82);
+      --panel-2: rgba(15, 27, 31, 0.9);
+      --line: rgba(255,255,255,0.08);
+      --text: #edfdf8;
+      --muted: #9db9b1;
+      --primary: #7df9d1;
+      --primary-2: #8ecbff;
+      --gold: #f6d38b;
+      --rose: #ff8a9b;
+      --success: #7df9d1;
+      --warning: #f6d38b;
+      --danger: #ff8a9b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; min-height: 100%; font-family: "Segoe UI", Inter, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 10% 10%, rgba(125,249,209,0.16), transparent 18%), radial-gradient(circle at 80% 15%, rgba(142,203,255,0.14), transparent 22%), linear-gradient(120deg, var(--bg-1), var(--bg-2) 40%, var(--bg-3));
+    }
+
+    body::before {
+      content: ""; position: fixed; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 42px 42px; mask-image: radial-gradient(circle at center, black 35%, transparent 100%); pointer-events: none; z-index: 0;
+    }
+
+    .layout { position: relative; z-index: 1; display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 280px; background: rgba(8, 15, 17, 0.8); border-right: 1px solid var(--line); backdrop-filter: blur(18px); padding: 28px 18px; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 10px 28px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-weight: 900; color: var(--primary); background: linear-gradient(135deg, rgba(125,249,209,0.22), rgba(142,203,255,0.18)); border: 1px solid rgba(125,249,209,0.3);
+    }
+    .brand strong { display: block; font-size: 1.08rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand span { color: var(--muted); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav { display: grid; gap: 8px; }
+    .nav a {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; color: rgba(237,253,248,0.8); text-decoration: none; font-weight: 600; border: 1px solid transparent; transition: 0.25s ease;
+    }
+    .nav a:hover { border-color: rgba(125,249,209,0.18); background: rgba(255,255,255,0.02); }
+    .nav a.active { background: linear-gradient(135deg, rgba(125,249,209,0.12), rgba(142,203,255,0.08)); border-color: rgba(125,249,209,0.2); color: var(--text); }
+    .logout { margin-top: auto; display: block; padding: 12px 14px; border-radius: 14px; color: #ffd9df !important; text-decoration: none; border: 1px solid rgba(255,138,155,0.2); background: rgba(255,138,155,0.05); }
+
+    .main { flex: 1; min-width: 0; }
+    .topbar {
+      height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; border-bottom: 1px solid var(--line); background: rgba(9, 18, 20, 0.4); backdrop-filter: blur(14px);
+    }
+    .menu-btn { background: transparent; border: 1px solid rgba(255,255,255,0.08); width: 42px; height: 42px; border-radius: 12px; color: var(--text); font-size: 1.2rem; cursor: pointer; }
+    .user-tools { display: flex; align-items: center; gap: 18px; }
+    .bell { position: relative; width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); display: grid; place-items: center; background: rgba(255,255,255,0.02); }
+    .bell b { position: absolute; top: -8px; right: -6px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #062b24; border-radius: 12px; font-size: 10px; padding: 3px 6px; }
+    .profile { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, rgba(125,249,209,0.25), rgba(142,203,255,0.18)); border: 1px solid rgba(125,249,209,0.24); font-weight: 800; }
+    .profile span { color: var(--muted); }
+
+    .content { padding: 28px 30px 30px; }
+    .heading h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 3vw, 3rem); letter-spacing: -0.06em; }
+    .heading p { margin: 0 0 22px; color: var(--muted); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .card { background: rgba(12, 24, 27, 0.84); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.18); }
+    .stat { padding: 22px 20px; display: flex; align-items: center; gap: 18px; min-height: 120px; }
+    .icon {
+      width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; font-size: 1.4rem; font-weight: 800;
+    }
+    .users { background: rgba(125,249,209,0.14); color: var(--primary); }
+    .members { background: rgba(142,203,255,0.14); color: var(--primary-2); }
+    .penalty { background: rgba(255,138,155,0.12); color: var(--rose); }
+    .books { background: rgba(246,211,139,0.14); color: var(--gold); }
+    .stat .number { font-size: clamp(1.7rem, 2vw, 2.2rem); font-weight: 800; letter-spacing: -0.05em; }
+    .stat .label { margin-top: 4px; color: var(--muted); }
+    .change { margin-top: 8px; font-size: 0.78rem; }
+    .change.good { color: var(--primary); }
+    .change.bad { color: var(--rose); }
+
+    .grid { margin-top: 20px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+    .panel { padding: 18px 18px 14px; }
+    .panel h2 { margin: 0; font-size: 1.08rem; }
+    .membership-body { display: flex; justify-content: space-evenly; align-items: center; gap: 18px; min-height: 220px; }
+    .donut {
+      width: 190px; height: 190px; border-radius: 50%; background: conic-gradient(var(--primary) 0 calc(var(--active)*1%), var(--gold) calc(var(--active)*1%) calc((var(--active) + var(--pending))*1%), var(--rose) calc((var(--active) + var(--pending))*1%) 100%);
+      display: grid; place-items: center; position: relative;
+    }
+    .donut::after { content: ""; width: 120px; height: 120px; border-radius: 50%; background: rgba(10,20,22,0.9); position: absolute; }
+    .donut-label { position: relative; z-index: 1; text-align: center; }
+    .donut-label strong { display: block; font-size: 2rem; }
+    .donut-label span { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .legend { display: grid; gap: 16px; min-width: 190px; }
+    .legend div { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+    .legend i { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
+    .legend div:nth-child(1) i { background: var(--primary); }
+    .legend div:nth-child(2) i { background: var(--gold); }
+    .legend div:nth-child(3) i { background: var(--rose); }
+    .legend b { margin-left: auto; color: var(--text); font-weight: 700; }
+
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .select { border: 1px solid var(--line); background: rgba(255,255,255,0.02); color: var(--text); border-radius: 12px; padding: 8px 12px; }
+    .chart { height: 220px; margin-top: 18px; border-left: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: end; justify-content: space-around; padding: 0 12px; }
+    .bar-wrap { height: 100%; width: 12%; display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 8px; }
+    .bar { width: 36px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--primary), var(--primary-2)); box-shadow: 0 16px 24px rgba(125,249,209,0.12); }
+    .bar-wrap span { font-size: 12px; color: var(--muted); }
+
+    .tables { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-top: 20px; }
+    .table-panel { overflow: hidden; }
+    .table-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+    .table-head h2 { margin: 0; font-size: 1.08rem; }
+    .view { color: var(--primary); text-decoration: none; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: left; }
+    th { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    td { color: var(--text); }
+    .person { display: flex; align-items: center; gap: 10px; }
+    .mini { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(125,249,209,0.12); color: var(--primary); font-weight: 800; }
+    .badge { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .pending { background: rgba(246,211,139,0.14); color: var(--gold); }
+    .active, .paid { background: rgba(125,249,209,0.12); color: var(--primary); }
+    .rejected, .unpaid { background: rgba(255,138,155,0.12); color: var(--rose); }
+    .action { display: inline-flex; align-items: center; justify-content: center; padding: 7px 12px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #062b24; text-decoration: none; font-weight: 800; font-size: 0.72rem; }
+
+    .footer { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; color: var(--muted); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    @media (max-width: 1080px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid, .tables { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .layout { display: block; } .sidebar { width: 100%; height: auto; position: relative; } .main { min-width: 0; } .content { padding: 18px; } .stats { grid-template-columns: 1fr; } .topbar { padding: 0 18px; } .profile span { display: none; } .footer { flex-direction: column; gap: 12px; } }
+  </style>
+</head>
+<body>
+{% with active=membership_summary.0.1 pending=membership_summary.1.1 %}
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div>
+        <strong>Giri Library</strong>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="active" href="{% url 'dashboard' %}">⌂ <span>Dashboard</span></a>
+      <a href="{% url 'student_approvals' %}">♙ <span>Students</span></a>
+      <a href="{% url 'membership_approvals' %}">▣ <span>Memberships</span></a>
+      <a href="#">◉ <span>Penalties</span></a>
+      <a href="#">▤ <span>Books</span></a>
+      <a href="#">▧ <span>Borrow Records</span></a>
+      <a href="#">▣ <span>Payments</span></a>
+      <a href="#">▥ <span>Reports</span></a>
+      <a href="#">⚙ <span>Settings</span></a>
+    </nav>
+
+    <a class="logout" href="{% url 'logout' %}">⇥ Logout</a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <div class="user-tools">
+        <div class="bell">♧<b>3</b></div>
+        <div class="profile">
+          <div class="avatar">{{ request.user.full_name|default:request.user.username|slice:':1'|upper }}</div>
+          <span>{{ request.user.full_name|default:request.user.username }}</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="heading">
+        <h1>Dashboard</h1>
+        <p>Welcome back, {{ request.user.full_name|default:request.user.username }}. Here’s your live library overview.</p>
+      </div>
+
+      <div class="stats">
+        <article class="card stat">
+          <div class="icon users">♟</div>
+          <div>
+            <div class="number">{{ total_users }}</div>
+            <div class="label">Total Users</div>
+            <div class="change good">↑ {{ new_users }} this month</div>
+          </div>
+        </article>
+
+        <article class="card stat">
+          <div class="icon members">♙</div>
+          <div>
+            <div class="number">{{ active_memberships }}</div>
+            <div class="label">Active Memberships</div>
+            <div class="change good">↑ {{ new_memberships }} this month</div>
+          </div>
+        </article>
+
+        <article class="card stat">
+          <div class="icon penalty">!</div>
+          <div>
+            <div class="number">{{ unpaid_penalties }}</div>
+            <div class="label">Unpaid Penalties</div>
+            <div class="change bad">↓ {{ new_penalties }} this month</div>
+          </div>
+        </article>
+
+        <article class="card stat">
+          <div class="icon books">▤</div>
+          <div>
+            <div class="number">{{ total_books }}</div>
+            <div class="label">Total Books</div>
+            <div class="change good">↑ 0 this month</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid">
+        <article class="card panel">
+          <h2>Membership Overview</h2>
+          <div class="membership-body">
+            <div class="donut" style="--active:{% widthratio active membership_total_for_chart 100 %};--pending:{% widthratio pending membership_total_for_chart 100 %}">
+              <div class="donut-label">
+                <strong>{{ membership_total }}</strong>
+                <span>Total</span>
+              </div>
+            </div>
+            <div class="legend">
+              {% for name, count, state in membership_summary %}
+                <div><i></i><span>{{ name }}</span><b>{{ count }}</b></div>
+              {% endfor %}
+            </div>
+          </div>
+        </article>
+
+        <article class="card panel">
+          <div class="panel-head">
+            <h2>Penalties Overview</h2>
+            <button class="select">This Week</button>
+          </div>
+          <div class="chart">
+            {% for day in days %}
+              <div class="bar-wrap"><div class="bar" style="height:{{ day.height }}%"></div><span>{{ day.label }}</span></div>
+            {% endfor %}
+          </div>
+        </article>
+      </div>
+
+      <div class="tables">
+        <article class="card table-panel">
+          <div class="table-head">
+            <h2>Recent Membership Requests</h2>
+            <a class="view" href="{% url 'membership_approvals' %}">View all</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Transaction ID</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for membership in recent_memberships %}
+                <tr>
+                  <td><div class="person"><span class="mini">{{ membership.user.full_name|slice:':1'|upper }}</span>{{ membership.user.email }}</div></td>
+                  <td>Rs. {{ membership.amount }}</td>
+                  <td>{{ membership.transaction_id|default:"—" }}</td>
+                  <td>{{ membership.created_at|date:"M d, Y" }}</td>
+                  <td><span class="badge {{ membership.status }}">{{ membership.get_status_display }}</span></td>
+                  <td><a class="action" href="{% url 'membership_approvals' %}">{% if membership.status == 'pending' %}Review{% else %}View{% endif %}</a></td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="6">No membership requests yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card table-panel">
+          <div class="table-head">
+            <h2>Recent Penalties</h2>
+            <a class="view" href="#">View all</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for penalty in recent_penalties %}
+                <tr>
+                  <td><div class="person"><span class="mini">{{ penalty.user.full_name|slice:':1'|upper }}</span>{{ penalty.user.student_id }}</div></td>
+                  <td>Rs. {{ penalty.amount }}</td>
+                  <td><span class="badge {{ penalty.status }}">{{ penalty.get_status_display }}</span></td>
+                  <td>{{ penalty.created_at|date:"M d, Y" }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="4">No penalties recorded yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <footer class="footer">
+        <span>© {% now "Y" %} Giri Library Management System</span>
+        <span>Version 1.0.0</span>
+      </footer>
+    </section>
+  </main>
+</div>
+{% endwith %}
+</body>
+</html>

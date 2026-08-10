@@ -134,11 +134,11 @@ class PasswordForm(forms.Form):
 class UserLoginForm(forms.Form):
     
     login_field = forms.CharField(
-        label="Email / Student ID",
+        label="Email / Student ID / Username",
         widget=forms.TextInput(
             attrs={
                 "class": "form-control",
-                "placeholder": "email, or student ID"
+                "placeholder": "email, student ID, or username"
             }
         )
     )
